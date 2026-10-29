@@ -7,7 +7,7 @@
     "gripper": "model.xml"
   },
   "files": {
-    "LICENSE": "a367b948c6fb263268a3db1f688d1c6aef228c97ea8a193b7c89c0e555df77b7",
+    "LICENSE": "fee7c068114c36155eb38b5b04078e779d8b1dc5e94fb894e779fea68d94b1d1",
     "README.md": "0d469da8742a2c60d25f8b9d354704d58e8a4b4fb547ff4374311875b418f493",
     "body.xml": "600351f183ebfa8af75415fdd2c312aed7325acbca30bf9a56eba45c98c4e643",
     "mechanism.xml": "e410814b6cc2e9803c4571d7cd4e82b3aebd972e17651dfe9fa6f9449c7b6f25",
@@ -67,5 +67,5 @@
     "time": "s",
     "torque": "N m"
   },
-  "license": "FastGripper Simulation and Accessory License \u2014 version 1.0"
+  "license": "FastGripper Simulation and Accessory License \u2014 version 1.1"
 }

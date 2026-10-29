@@ -28,3 +28,14 @@ def test_arm_grasp_lift_and_release(arm):
     limits = np.array(result["arm_actuator_force_limits_nm"])[:, 1]
     assert np.all(np.array(result["max_abs_arm_torque_nm"]) <= limits)
     assert all(np.isfinite(sample["arm_position_rad"]).all() for sample in result["samples"])
+
+
+def test_tri_gripper_on_ur5e_grasp_lift_and_release():
+    from fastgripper_sim.tri_arm_demo import run_demo as tri_run_demo
+    result = tri_run_demo(arm="ur5e", fps=10)
+    assert result["success"] and result["finger_count"] == 3
+    assert result["warning_count"] == 0
+    assert result["minimum_raised_hold_rise_m"] > .08
+    assert result["minimum_raised_hold_finger_force_n"] > .1
+    assert all(pair["task_contact"] for pair in result["contact_pairs"])
+

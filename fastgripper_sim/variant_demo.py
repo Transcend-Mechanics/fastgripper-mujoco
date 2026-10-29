@@ -3,6 +3,7 @@
 python -m fastgripper_sim.variant_demo --hardware v1.1 --tip stock-metal
 python -m fastgripper_sim.variant_demo --hardware v1.1 --render
 python -m fastgripper_sim.variant_demo --hardware v1.1 --viewer
+python -m fastgripper_sim.variant_demo --hardware tri-v1.1 --render
 """
 from __future__ import annotations
 
@@ -16,16 +17,17 @@ import tempfile
 
 from .demo import run_demo
 from .fixture import percent
-from .models import available_hardware, model_info, model_path
+from .models import available_hardware, default_tip, model_info, model_path
 
 
-def run_variant_demo(*, hardware: str = "v1.0", tip: str = "stock-metal",
+def run_variant_demo(*, hardware: str = "v1.0", tip: str | None = None,
                      output: Path | None = None, render: bool = False,
                      force: float = 30.0, fps: int = 20) -> dict:
     """Run contact physics and attach hardware, tip and asset provenance."""
     if render and output is None:
         raise ValueError("Rendering requires an output prefix")
     output = Path(output) if output is not None else None
+    tip = default_tip(hardware) if tip is None else tip
     path = model_path(hardware=hardware, tip=tip, scene=True)
     provenance = model_info(hardware=hardware, tip=tip, scene=True)
     if render:
@@ -55,7 +57,7 @@ def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--hardware", default="v1.0", choices=available_hardware())
-    parser.add_argument("--tip", default="stock-metal")
+    parser.add_argument("--tip", help="fingertip choice; default: the hardware's selected tip")
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--render", action="store_true", help="also save a GIF and PNG")
     modes.add_argument("--viewer", action="store_true", help="open the repeating native demo")
@@ -63,6 +65,7 @@ def main(argv: list[str] | None = None) -> None:
     parser.add_argument("--force", type=percent, default=30.0)
     args = parser.parse_args(argv)
     try:
+        args.tip = args.tip or default_tip(args.hardware)
         path = model_path(hardware=args.hardware, tip=args.tip, scene=True)
     except (ValueError, FileNotFoundError) as error:
         parser.error(str(error))

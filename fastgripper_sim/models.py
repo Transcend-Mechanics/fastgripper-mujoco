@@ -12,7 +12,12 @@ from pathlib import Path
 from .assets import asset_path, verify_assets
 
 
-_HARDWARE_ASSETS = {"v1.0": "fastgripper", "v1.1": "fastgripper_v1_1"}
+_HARDWARE_ASSETS = {"v1.0": "fastgripper", "v1.1": "fastgripper_v1_1", "tri-v1.1": "tri_gripper_v1_1"}
+# Hardware without a separate fingertip catalog: its single built-in tip choice.
+_BUILTIN_TIPS = {
+    "v1.0": ("stock-metal", "Stock bare metal fingers"),
+    "tri-v1.1": ("integrated-petg", "Integrated PETG fingertip pads"),
+}
 
 
 def available_hardware() -> tuple[str, ...]:
@@ -35,14 +40,14 @@ def _catalog(hardware: str) -> tuple[str, dict, dict]:
     entrypoints = manifest.get("entrypoints", {})
     catalog_file = entrypoints.get("fingertip_catalog")
     if catalog_file is None:
-        # The frozen v1.0 asset predates a separate carrier/tip catalog.
-        if hardware != "v1.0":
+        # The frozen v1.0 asset predates a separate carrier/tip catalog; the
+        # Tri-Gripper's pads are part of its fingers.
+        if hardware not in _BUILTIN_TIPS:
             raise ValueError("Selected hardware has no fingertip catalog")
+        tip, label = _BUILTIN_TIPS[hardware]
         catalog = {"schema_version": 1, "hardware_revision": hardware,
-                   "selected": "stock-metal", "choices": {
-                       "stock-metal": {"label": "Stock bare metal fingers",
-                                       "behavior": "rigid",
-                                       "entrypoints": entrypoints}}}
+                   "selected": tip, "choices": {
+                       tip: {"label": label, "behavior": "rigid", "entrypoints": entrypoints}}}
     else:
         if not isinstance(catalog_file, str):
             raise ValueError("Fingertip catalog entrypoint must be a filename")
@@ -66,8 +71,15 @@ def available_tips(hardware: str = "v1.0") -> tuple[str, ...]:
     return tuple(catalog["choices"])
 
 
-def _selection(hardware: str, tip: str, scene: bool) -> tuple[Path, dict]:
+def default_tip(hardware: str = "v1.0") -> str:
+    """The catalog's selected tip: stock-metal for v1.0 and v1.1, integrated-petg for tri-v1.1."""
+    return _catalog(hardware)[2]["selected"]
+
+
+def _selection(hardware: str, tip: str | None, scene: bool) -> tuple[Path, dict]:
     directory, manifest, catalog = _catalog(hardware)
+    if tip is None:
+        tip = catalog["selected"]
     try:
         choice = catalog["choices"][tip]
     except (KeyError, TypeError):
@@ -99,7 +111,7 @@ def _selection(hardware: str, tip: str, scene: bool) -> tuple[Path, dict]:
     return path, metadata
 
 
-def model_path(*, hardware: str = "v1.0", tip: str = "stock-metal",
+def model_path(*, hardware: str = "v1.0", tip: str | None = None,
                scene: bool = False) -> Path:
     """Return a verified model.xml, or the bundled fixture scene if scene=True.
 
@@ -109,13 +121,13 @@ def model_path(*, hardware: str = "v1.0", tip: str = "stock-metal",
     return _selection(hardware, tip, scene)[0]
 
 
-def model_info(*, hardware: str = "v1.0", tip: str = "stock-metal",
+def model_info(*, hardware: str = "v1.0", tip: str | None = None,
                scene: bool = False) -> dict:
     """Return version/hash provenance without embedding a machine-local path."""
     return _selection(hardware, tip, scene)[1]
 
 
-def load_model(*, hardware: str = "v1.0", tip: str = "stock-metal",
+def load_model(*, hardware: str = "v1.0", tip: str | None = None,
                scene: bool = False):
     """Compile the selected bundled model with MuJoCo."""
     import mujoco

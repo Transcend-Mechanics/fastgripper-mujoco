@@ -150,4 +150,19 @@ def test_cli_verifies_all_models(capsys):
     result = json.loads(capsys.readouterr().out)
     assert result["status"] == "verified_and_compiled"
     assert {(row["hardware_revision"], row["tip"]) for row in result["models"]} == {
-        ("v1.0", "stock-metal"), ("v1.1", "stock-metal")}
+        ("v1.0", "stock-metal"), ("v1.1", "stock-metal"), ("tri-v1.1", "integrated-petg")}
+
+
+def test_tri_gripper_selection():
+    assert "tri-v1.1" in models.available_hardware()
+    assert models.available_tips("tri-v1.1") == ("integrated-petg",)
+    assert [models.default_tip(h) for h in ("v1.0", "v1.1", "tri-v1.1")] == [
+        "stock-metal", "stock-metal", "integrated-petg"]
+    assert models.model_path(hardware="tri-v1.1") == asset_path("model.xml", model="tri_gripper_v1_1")
+    assert models.model_path(hardware="tri-v1.1", scene=True) == asset_path("scene.xml", model="tri_gripper_v1_1")
+    info = models.model_info(hardware="tri-v1.1")
+    assert info["hardware_revision"] == "tri-v1.1" and info["tip"] == "integrated-petg"
+    model = models.load_model(hardware="tri-v1.1", scene=True)
+    assert model.nu == 1 and model.actuator(0).name == "worm_motor"
+    with pytest.raises(ValueError, match="Unknown fingertip"):
+        models.model_path(hardware="tri-v1.1", tip="stock-metal")

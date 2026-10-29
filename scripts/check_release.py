@@ -16,7 +16,8 @@ import tomllib
 
 LICENSE_FILES = {
     "LICENSE", "LICENSE-CODE", "LICENSE-ASSETS",
-    "assets/fastgripper/LICENSE", "assets/fastgripper_v1_1/LICENSE", "docs/licensing.md",
+    "assets/fastgripper/LICENSE", "assets/fastgripper_v1_1/LICENSE", "assets/tri_gripper_v1_1/LICENSE",
+    "docs/licensing.md",
 }
 
 

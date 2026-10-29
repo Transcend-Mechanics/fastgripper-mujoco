@@ -7,8 +7,12 @@ environment and the bundled policy continue to use hardware **v1.0** by default.
 | --- | --- | --- | --- |
 | `v1.0` | `assets/fastgripper` | `stock-metal` | Original rigid-finger baseline and bundled policy |
 | `v1.1` | `assets/fastgripper_v1_1` | `stock-metal` | Separate rigid carriers and screw-fastened child tips; provisional physics |
+| `tri-v1.1` | `assets/tri_gripper_v1_1` | `integrated-petg` | Tri-Gripper: 3-finger worm-driven compliant gripper; simplified exterior; provisional physics |
 
-Software 0.4.0 and the v1.1 asset version 0.3.0 are separate version numbers.
+Software 0.5.0, the v1.1 asset version 0.3.0 and the Tri-Gripper asset version
+0.1.0 are separate version numbers. When `tip` is omitted, each hardware uses
+its selected tip (`models.default_tip`): `stock-metal` for v1.0 and v1.1,
+`integrated-petg` for the Tri-Gripper.
 The v1.1 visuals retain the exterior linkage silhouettes as full-depth solid
 profiles. Assembly holes, countersinks, internal cavities and sheet interfaces
 are omitted. The worm, both toothed wheels, bent housing and motor casing are

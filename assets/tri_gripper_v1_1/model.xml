@@ -1,0 +1,202 @@
+<?xml version='1.0' encoding='utf-8'?>
+<mujoco model="Tri-gripper v1.1">
+  <compiler angle="radian" autolimits="true" />
+  <option timestep="5e-05" gravity="0 0 -9.81" integrator="implicitfast" solver="Newton" iterations="100" tolerance="1e-10" cone="elliptic" impratio="10" noslip_iterations="3" />
+  <custom>
+    <numeric name="signed_worm_ratio" data="-19" />
+    <numeric name="open_stop_deg" data="59.4921875" />
+    <numeric name="closed_stop_deg" data="-35.9375" />
+    <numeric name="open_motor_rad" data="-3.31612557879" />
+    <numeric name="closed_motor_rad" data="13.2645023152" />
+    <numeric name="motor_torque_cap_nm" data="1.5" />
+    <numeric name="motion_camera" data="0 0 0.15 0.62 135 -18" />
+    <numeric name="flange_above_object_center_m" data="0.254367952962" />
+    <text name="display_name" data="Tri-gripper v1.1" />
+    <text name="model_scope" data="Provisional simulation: CAD-derived kinematics and stops; estimated print-aware masses; PRBM flexure springs from nominal TPU 95A; borrowed friction and drive losses. Not a calibrated force or payload prediction." />
+    <text name="finger_contact_geoms" data="tip0_contact tip1_contact tip2_contact" />
+    <text name="finger_contact_sites" data="tip0_contact_surface tip1_contact_surface tip2_contact_surface" />
+    <text name="hardware_revision" data="tri-v1.1" />
+  </custom>
+  <default>
+    <joint type="hinge" />
+    <geom type="mesh" contype="0" conaffinity="0" group="1" />
+    <site size="0.0015" rgba="1 0.85 0.2 1" group="3" />
+    <equality solref="0.002 1" solimp="0.9999 0.9999 0.001" />
+  </default>
+  <asset>
+    <mesh name="adapter_flange" file="meshes/adapter_flange.obj" />
+    <mesh name="adapter_motor" file="meshes/adapter_motor.obj" />
+    <mesh name="crank_gear_0" file="meshes/crank_gear_0.obj" />
+    <mesh name="crank_gear_1" file="meshes/crank_gear_1.obj" />
+    <mesh name="crank_gear_2" file="meshes/crank_gear_2.obj" />
+    <mesh name="finger_rocker_0" file="meshes/finger_rocker_0.obj" />
+    <mesh name="finger_rocker_1" file="meshes/finger_rocker_1.obj" />
+    <mesh name="finger_rocker_2" file="meshes/finger_rocker_2.obj" />
+    <mesh name="finger_tip_0" file="meshes/finger_tip_0.obj" />
+    <mesh name="finger_tip_1" file="meshes/finger_tip_1.obj" />
+    <mesh name="finger_tip_2" file="meshes/finger_tip_2.obj" />
+    <mesh name="flexure_crank_tip_0_a" file="meshes/flexure_crank_tip_0_a.obj" />
+    <mesh name="flexure_crank_tip_0_b" file="meshes/flexure_crank_tip_0_b.obj" />
+    <mesh name="flexure_crank_tip_1_a" file="meshes/flexure_crank_tip_1_a.obj" />
+    <mesh name="flexure_crank_tip_1_b" file="meshes/flexure_crank_tip_1_b.obj" />
+    <mesh name="flexure_crank_tip_2_a" file="meshes/flexure_crank_tip_2_a.obj" />
+    <mesh name="flexure_crank_tip_2_b" file="meshes/flexure_crank_tip_2_b.obj" />
+    <mesh name="flexure_rocker_frame_0_a" file="meshes/flexure_rocker_frame_0_a.obj" />
+    <mesh name="flexure_rocker_frame_0_b" file="meshes/flexure_rocker_frame_0_b.obj" />
+    <mesh name="flexure_rocker_frame_1_a" file="meshes/flexure_rocker_frame_1_a.obj" />
+    <mesh name="flexure_rocker_frame_1_b" file="meshes/flexure_rocker_frame_1_b.obj" />
+    <mesh name="flexure_rocker_frame_2_a" file="meshes/flexure_rocker_frame_2_a.obj" />
+    <mesh name="flexure_rocker_frame_2_b" file="meshes/flexure_rocker_frame_2_b.obj" />
+    <mesh name="flexure_tip_rocker_0_a" file="meshes/flexure_tip_rocker_0_a.obj" />
+    <mesh name="flexure_tip_rocker_0_b" file="meshes/flexure_tip_rocker_0_b.obj" />
+    <mesh name="flexure_tip_rocker_1_a" file="meshes/flexure_tip_rocker_1_a.obj" />
+    <mesh name="flexure_tip_rocker_1_b" file="meshes/flexure_tip_rocker_1_b.obj" />
+    <mesh name="flexure_tip_rocker_2_a" file="meshes/flexure_tip_rocker_2_a.obj" />
+    <mesh name="flexure_tip_rocker_2_b" file="meshes/flexure_tip_rocker_2_b.obj" />
+    <mesh name="frame_bracket" file="meshes/frame_bracket.obj" />
+    <mesh name="frame_plate_1" file="meshes/frame_plate_1.obj" />
+    <mesh name="frame_plate_2" file="meshes/frame_plate_2.obj" />
+    <mesh name="frame_plate_3" file="meshes/frame_plate_3.obj" />
+    <mesh name="motor_casing" file="meshes/motor_casing.obj" />
+    <mesh name="mount_plate" file="meshes/mount_plate.obj" />
+    <mesh name="worm" file="meshes/worm.obj" />
+    <mesh name="worm_carrier" file="meshes/worm_carrier.obj" />
+  </asset>
+  <worldbody>
+    <body name="mount_target" mocap="true" pos="0 0 0.314367952962" quat="0.707106781187 0 0.707106781187 0" />
+    <body name="gripper_mount" pos="-0.000100000890085 -3.89390381917e-12 0.304967951139" quat="0.707106781187 0 0.707106781187 0">
+      <freejoint name="gripper_mount_free" />
+      <inertial mass="0.48924175088461086" pos="0.055152588216 5.9727339505e-07 7.36716071947e-05" fullinertia="0.00031608505755 0.000765117807744 0.000765078167601 -2.99272378826e-08 6.83964823493e-07 -3.80608466061e-08" />
+      <geom name="motor_casing" mesh="motor_casing" rgba="0.22 0.22 0.24 1" />
+      <geom name="frame_plate_3" mesh="frame_plate_3" rgba="0.82 0.82 0.80 1" />
+      <geom name="frame_plate_2" mesh="frame_plate_2" rgba="0.82 0.82 0.80 1" />
+      <geom name="frame_plate_1" mesh="frame_plate_1" rgba="0.82 0.82 0.80 1" />
+      <geom name="mount_plate" mesh="mount_plate" rgba="0.82 0.82 0.80 1" />
+      <geom name="frame_bracket" mesh="frame_bracket" rgba="0.82 0.82 0.80 1" />
+      <geom name="adapter_motor" mesh="adapter_motor" rgba="0.60 0.60 0.63 1" />
+      <geom name="adapter_flange" mesh="adapter_flange" rgba="0.60 0.60 0.63 1" />
+      <geom name="flexure_rocker_frame_0_b" mesh="flexure_rocker_frame_0_b" rgba="0.89 0.34 0.18 1" />
+      <geom name="flexure_rocker_frame_1_b" mesh="flexure_rocker_frame_1_b" rgba="0.89 0.34 0.18 1" />
+      <geom name="flexure_rocker_frame_2_b" mesh="flexure_rocker_frame_2_b" rgba="0.89 0.34 0.18 1" />
+      <body name="worm_drive">
+        <inertial mass="0.032738569739675885" pos="0.100071909323 -2.62903600758e-05 0.000107048149463" fullinertia="1.68283383398e-06 1.41681696849e-05 1.41667108172e-05 4.37318376897e-08 4.36838701619e-09 -3.36597893666e-10" />
+        <joint name="worm_joint" pos="0 3.89390381917e-12 0.000100000890085" axis="1 0 0" damping="0.002" armature="2e-05" limited="false" frictionloss="0.08" />
+        <geom name="worm" mesh="worm" rgba="0.79 0.64 0.15 1" />
+        <geom name="worm_carrier" mesh="worm_carrier" rgba="0.79 0.64 0.15 1" />
+      </body>
+      <body name="wheel0">
+        <inertial mass="0.03817182028833878" pos="0.1370897334 0.036973141532 0.000548379713018" fullinertia="1.19364773722e-05 1.79086756169e-05 2.67655954691e-05 -1.1388391776e-05 1.38660058437e-08 1.13709887442e-08" />
+        <joint name="wheel0_joint" pos="0.121500000003 0.0237133966908 0.000421168426681" axis="0 0 1" range="-0.627227699935 1.03833455109" damping="0.002" armature="1e-06" solreflimit="0.002 1" solimplimit="0.9999 0.9999 0.001" stiffness="0.102358433151" springref="0" />
+        <geom name="crank_gear_0" mesh="crank_gear_0" rgba="0.30 0.47 0.66 1" />
+        <geom name="flexure_crank_tip_0_a" mesh="flexure_crank_tip_0_a" rgba="0.89 0.34 0.18 1" />
+        <body name="tip0">
+          <inertial mass="0.009342357321434206" pos="0.210802539169 0.06291503349 0.000379796978315" fullinertia="7.24852142024e-07 2.47939146316e-06 2.4589778144e-06 6.55694162736e-07 1.27889261083e-10 -4.70667796406e-10" />
+          <joint name="tpu3_0_joint" pos="0.185920571552 0.0712340590817 0.000421168426681" axis="0 0 1" damping="0.002" armature="1e-06" stiffness="0.102358433151" springref="0" />
+          <geom name="finger_tip_0" mesh="finger_tip_0" rgba="0.30 0.47 0.66 1" />
+          <geom name="flexure_crank_tip_0_b" mesh="flexure_crank_tip_0_b" rgba="0.89 0.34 0.18 1" />
+          <geom name="flexure_tip_rocker_0_a" mesh="flexure_tip_rocker_0_a" rgba="0.89 0.34 0.18 1" />
+          <site name="tip0_tpu2" pos="0.209020571552 0.0579340590818 0.000421168426681" />
+          <geom name="tip0_contact" type="box" pos="0.23087916 0.0523840590817 0.0004" quat="1 0 0 0" size="0.00894141 0.0005 0.009" rgba="0.95 0.35 0.2 0.4" group="2" mass="0" />
+          <site name="tip0_contact_surface" pos="0.23087916081 0.0518840590817 0.000400000890086" />
+        </body>
+      </body>
+      <body name="rocker0">
+        <inertial mass="0.00840670411153621" pos="0.176779865866 0.0342002276685 0.000423575569907" fullinertia="1.89159419467e-06 3.18548256357e-06 4.4005320295e-06 -2.07763094452e-06 -5.21522213921e-09 -3.65091790346e-09" />
+        <joint name="tpu1_0_joint" pos="0.144600000003 0.0104999999961 0.000421168426681" axis="0 0 1" damping="0.002" armature="1e-06" stiffness="0.102358433151" springref="0" />
+        <geom name="finger_rocker_0" mesh="finger_rocker_0" rgba="0.30 0.47 0.66 1" />
+        <geom name="flexure_tip_rocker_0_b" mesh="flexure_tip_rocker_0_b" rgba="0.89 0.34 0.18 1" />
+        <geom name="flexure_rocker_frame_0_a" mesh="flexure_rocker_frame_0_a" rgba="0.89 0.34 0.18 1" />
+        <site name="rocker0_tpu2" pos="0.209020571552 0.0579340590818 0.000421168426681" />
+      </body>
+      <body name="wheel1">
+        <inertial mass="0.038171788099811046" pos="0.13708975809 -0.0188790130582 0.0318883478846" fullinertia="1.1926370777e-05 2.4546096157e-05 2.01180579438e-05 5.68897440063e-06 -9.85778563784e-06 3.82949408527e-06" />
+        <joint name="wheel1_joint" pos="0.121500000003 -0.0122214409022 0.0203258197309" axis="0 -0.866025403784 -0.5" range="-0.627227699935 1.03833455109" damping="0.002" armature="1e-06" solreflimit="0.002 1" solimplimit="0.9999 0.9999 0.001" stiffness="0.102358433151" springref="0" />
+        <geom name="crank_gear_1" mesh="crank_gear_1" rgba="0.30 0.47 0.66 1" />
+        <geom name="flexure_crank_tip_1_a" mesh="flexure_crank_tip_1_a" rgba="0.89 0.34 0.18 1" />
+        <body name="tip1">
+          <inertial mass="0.009342357080710297" pos="0.210802540145 -0.0317864307367 0.0542961184798" fullinertia="7.24852124433e-07 2.46367345782e-06 2.4746955089e-06 -3.2795784466e-07 5.67783826688e-07 -8.60403183828e-09" />
+          <joint name="tpu3_1_joint" pos="0.185920571552 -0.0359817720976 0.0614799205661" axis="0 -0.866025403784 -0.5" damping="0.002" armature="1e-06" stiffness="0.102358433151" springref="0" />
+          <geom name="finger_tip_1" mesh="finger_tip_1" rgba="0.30 0.47 0.66 1" />
+          <geom name="flexure_crank_tip_1_b" mesh="flexure_crank_tip_1_b" rgba="0.89 0.34 0.18 1" />
+          <geom name="flexure_tip_rocker_1_a" mesh="flexure_tip_rocker_1_a" rgba="0.89 0.34 0.18 1" />
+          <site name="tip1_tpu2" pos="0.209020571552 -0.0293317720977 0.0499617826959" />
+          <geom name="tip1_contact" type="box" pos="0.23087916 -0.0265384397024 0.0451659259181" quat="0.5 0.866025403784 0 0" size="0.00894141 0.0005 0.009" rgba="0.95 0.35 0.2 0.4" group="2" mass="0" />
+          <site name="tip1_contact_surface" pos="0.23087916081 -0.0262884404732 0.0447329127712" />
+        </body>
+      </body>
+      <body name="rocker1">
+        <inertial mass="0.008406703050777082" pos="0.176779865984 -0.0174669411585 0.0294064781709" fullinertia="1.89159405357e-06 4.09360757857e-06 3.49240643549e-06 1.04333190584e-06 -1.79667344666e-06 5.2795728321e-07" />
+        <joint name="tpu1_1_joint" pos="0.144600000003 -0.00561474255483 0.00888268252302" axis="0 -0.866025403784 -0.5" damping="0.002" armature="1e-06" stiffness="0.102358433151" springref="0" />
+        <geom name="finger_rocker_1" mesh="finger_rocker_1" rgba="0.30 0.47 0.66 1" />
+        <geom name="flexure_tip_rocker_1_b" mesh="flexure_tip_rocker_1_b" rgba="0.89 0.34 0.18 1" />
+        <geom name="flexure_rocker_frame_1_a" mesh="flexure_rocker_frame_1_a" rgba="0.89 0.34 0.18 1" />
+        <site name="rocker1_tpu2" pos="0.209020571552 -0.0293317720977 0.0499617826959" />
+      </body>
+      <body name="wheel2">
+        <inertial mass="0.0381717854105556" pos="0.137089760716 -0.0180941428441 -0.0321510362022" fullinertia="1.19465030268e-05 2.45566031447e-05 2.01276806113e-05 5.699401991e-06 9.86746053255e-06 -3.84086224716e-06" />
+        <joint name="wheel2_joint" pos="0.121500000003 -0.0114919557886 -0.0207469881576" axis="0 0.866025403784 -0.5" range="-0.627227699935 1.03833455109" damping="0.002" armature="1e-06" solreflimit="0.002 1" solimplimit="0.9999 0.9999 0.001" stiffness="0.102358433151" springref="0" />
+        <geom name="crank_gear_2" mesh="crank_gear_2" rgba="0.30 0.47 0.66 1" />
+        <geom name="flexure_crank_tip_2_a" mesh="flexure_crank_tip_2_a" rgba="0.89 0.34 0.18 1" />
+        <body name="tip2">
+          <inertial mass="0.009342357511577217" pos="0.210802539643 -0.031111105943 -0.0546860179167" fullinertia="7.24823034054e-07 2.46407396854e-06 2.47426621293e-06 -3.27847107525e-07 -5.6784784175e-07 8.82674065795e-09" />
+          <joint name="tpu3_2_joint" pos="0.185920571552 -0.0352522869841 -0.0619010889928" axis="0 0.866025403784 -0.5" damping="0.002" armature="1e-06" stiffness="0.102358433151" springref="0" />
+          <geom name="finger_tip_2" mesh="finger_tip_2" rgba="0.30 0.47 0.66 1" />
+          <geom name="flexure_crank_tip_2_b" mesh="flexure_crank_tip_2_b" rgba="0.89 0.34 0.18 1" />
+          <geom name="flexure_tip_rocker_2_a" mesh="flexure_tip_rocker_2_a" rgba="0.89 0.34 0.18 1" />
+          <site name="tip2_tpu2" pos="0.209020571552 -0.0286022869841 -0.0503829511225" />
+          <geom name="tip2_contact" type="box" pos="0.23087916 -0.0258456193793 -0.0455659259181" quat="0.5 -0.866025403784 0 0" size="0.00894141 0.0005 0.009" rgba="0.95 0.35 0.2 0.4" group="2" mass="0" />
+          <site name="tip2_contact_surface" pos="0.23087916081 -0.0255956186085 -0.0451329136613" />
+        </body>
+      </body>
+      <body name="rocker2">
+        <inertial mass="0.0084067030181437" pos="0.176779865987 -0.0167537028935 -0.0298182664107" fullinertia="1.89156243697e-06 4.09647155571e-06 3.48951082829e-06 1.03898434675e-06 1.79918354485e-06 -5.26312942048e-07" />
+        <joint name="tpu1_2_joint" pos="0.144600000003 -0.00488525744128 -0.00930385094971" axis="0 0.866025403784 -0.5" damping="0.002" armature="1e-06" stiffness="0.102358433151" springref="0" />
+        <geom name="finger_rocker_2" mesh="finger_rocker_2" rgba="0.30 0.47 0.66 1" />
+        <geom name="flexure_tip_rocker_2_b" mesh="flexure_tip_rocker_2_b" rgba="0.89 0.34 0.18 1" />
+        <geom name="flexure_rocker_frame_2_a" mesh="flexure_rocker_frame_2_a" rgba="0.89 0.34 0.18 1" />
+        <site name="rocker2_tpu2" pos="0.209020571552 -0.0286022869841 -0.0503829511225" />
+      </body>
+    </body>
+    <geom name="table" type="box" pos="0 0 0.02" size="0.12 0.12 0.02" rgba="0.45 0.40 0.36 1" group="0" />
+    <body name="test_block" pos="0 0 0.06">
+      <freejoint name="test_block_free" />
+      <geom name="test_block_geom" type="cylinder" size="0.02 0.02" mass="0.05" rgba="0.94 0.64 0.25 1" group="0" />
+      <site name="object_center" />
+    </body>
+  </worldbody>
+  <contact>
+    <pair name="tip0_block" geom1="tip0_contact" geom2="test_block_geom" condim="4" friction="0.35 0.35 0.001 0.0001 0.0001" solref="0.004 1" solimp="0.95 0.99 0.001" />
+    <pair name="tip0_table" geom1="tip0_contact" geom2="table" condim="4" friction="0.35 0.35 0.001 0.0001 0.0001" solref="0.004 1" solimp="0.95 0.99 0.001" />
+    <pair name="tip1_block" geom1="tip1_contact" geom2="test_block_geom" condim="4" friction="0.35 0.35 0.001 0.0001 0.0001" solref="0.004 1" solimp="0.95 0.99 0.001" />
+    <pair name="tip1_table" geom1="tip1_contact" geom2="table" condim="4" friction="0.35 0.35 0.001 0.0001 0.0001" solref="0.004 1" solimp="0.95 0.99 0.001" />
+    <pair name="tip2_block" geom1="tip2_contact" geom2="test_block_geom" condim="4" friction="0.35 0.35 0.001 0.0001 0.0001" solref="0.004 1" solimp="0.95 0.99 0.001" />
+    <pair name="tip2_table" geom1="tip2_contact" geom2="table" condim="4" friction="0.35 0.35 0.001 0.0001 0.0001" solref="0.004 1" solimp="0.95 0.99 0.001" />
+    <pair name="block_table" geom1="test_block_geom" geom2="table" condim="4" friction="0.35 0.35 0.001 0.0001 0.0001" solref="0.004 1" solimp="0.95 0.99 0.001" />
+  </contact>
+  <equality>
+    <connect name="loop0" site1="tip0_tpu2" site2="rocker0_tpu2" />
+    <connect name="loop1" site1="tip1_tpu2" site2="rocker1_tpu2" />
+    <connect name="loop2" site1="tip2_tpu2" site2="rocker2_tpu2" />
+    <weld name="fixture_weld" body1="mount_target" body2="gripper_mount" />
+  </equality>
+  <tendon>
+    <fixed name="worm_backlash0" limited="true" range="-0.000872664625997 0.000872664625997" solreflimit="0.002 1" solimplimit="0.9999 0.9999 0.001">
+      <joint joint="wheel0_joint" coef="1" />
+      <joint joint="worm_joint" coef="0.0526315789474" />
+    </fixed>
+    <fixed name="worm_backlash1" limited="true" range="-0.000872664625997 0.000872664625997" solreflimit="0.002 1" solimplimit="0.9999 0.9999 0.001">
+      <joint joint="wheel1_joint" coef="1" />
+      <joint joint="worm_joint" coef="0.0526315789474" />
+    </fixed>
+    <fixed name="worm_backlash2" limited="true" range="-0.000872664625997 0.000872664625997" solreflimit="0.002 1" solimplimit="0.9999 0.9999 0.001">
+      <joint joint="wheel2_joint" coef="1" />
+      <joint joint="worm_joint" coef="0.0526315789474" />
+    </fixed>
+  </tendon>
+  <actuator>
+    <general name="worm_motor" joint="worm_joint" gear="1" dyntype="none" gaintype="fixed" biastype="affine" gainprm="1" biasprm="0 0 -1" ctrllimited="true" ctrlrange="-4 4" forcelimited="true" forcerange="-1.5 1.5" />
+  </actuator>
+  <keyframe>
+    <key name="open" qpos="-0.000100000890085 -3.89390381917e-12 0.304967951139 0.707106781187 0 0.707106781187 0 -3.31612557879 0.174532925199 -0.174532925199 0.174532925199 0.174532925199 -0.174532925199 0.174532925199 0.174532925199 -0.174532925199 0.174532925199 0 0 0.06 1 0 0 0" ctrl="0" mpos="0 0 0.314367952962" mquat="0.707106781187 0 0.707106781187 0" />
+  </keyframe>
+</mujoco>

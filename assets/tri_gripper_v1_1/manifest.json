@@ -1,0 +1,205 @@
+{
+  "schema_version": 1,
+  "generator": "tri-runtime-export-v1",
+  "asset_version": "0.1.0",
+  "hardware_revision": "tri-v1.1",
+  "tested_mujoco_version": "3.13.0",
+  "units": {
+    "length": "m",
+    "angle": "rad",
+    "mass": "kg"
+  },
+  "interface": {
+    "actuator": "worm_motor",
+    "root_body": "gripper_mount",
+    "mocap_fixture": "mount_target",
+    "joints": [
+      "gripper_mount_free",
+      "worm_joint",
+      "wheel0_joint",
+      "tpu3_0_joint",
+      "tpu1_0_joint",
+      "wheel1_joint",
+      "tpu3_1_joint",
+      "tpu1_1_joint",
+      "wheel2_joint",
+      "tpu3_2_joint",
+      "tpu1_2_joint",
+      "test_block_free"
+    ],
+    "finger_count": 3,
+    "contact_geoms": [
+      "tip0_contact",
+      "tip1_contact",
+      "tip2_contact"
+    ],
+    "contact_surfaces": [
+      "tip0_contact_surface",
+      "tip1_contact_surface",
+      "tip2_contact_surface"
+    ],
+    "open_motor_rad": -3.31612557879,
+    "closed_motor_rad": 13.2645023152,
+    "motor_torque_cap_nm": 1.5,
+    "signed_worm_ratio": -19.0,
+    "position_command": "0 percent open, 100 percent closed; requires runtime controller"
+  },
+  "entrypoints": {
+    "gripper": "model.xml",
+    "demonstration": "scene.xml"
+  },
+  "geometry": {
+    "mesh_genus": {
+      "adapter_flange": 4,
+      "adapter_motor": 0,
+      "crank_gear_0": 0,
+      "crank_gear_1": 0,
+      "crank_gear_2": 0,
+      "finger_rocker_0": 0,
+      "finger_rocker_1": 0,
+      "finger_rocker_2": 0,
+      "finger_tip_0": 0,
+      "finger_tip_1": 0,
+      "finger_tip_2": 0,
+      "flexure_crank_tip_0_a": 0,
+      "flexure_crank_tip_0_b": 0,
+      "flexure_crank_tip_1_a": 0,
+      "flexure_crank_tip_1_b": 0,
+      "flexure_crank_tip_2_a": 0,
+      "flexure_crank_tip_2_b": 0,
+      "flexure_rocker_frame_0_a": 0,
+      "flexure_rocker_frame_0_b": 0,
+      "flexure_rocker_frame_1_a": 0,
+      "flexure_rocker_frame_1_b": 0,
+      "flexure_rocker_frame_2_a": 0,
+      "flexure_rocker_frame_2_b": 0,
+      "flexure_tip_rocker_0_a": 0,
+      "flexure_tip_rocker_0_b": 0,
+      "flexure_tip_rocker_1_a": 0,
+      "flexure_tip_rocker_1_b": 0,
+      "flexure_tip_rocker_2_a": 0,
+      "flexure_tip_rocker_2_b": 0,
+      "frame_bracket": 0,
+      "frame_plate_1": 0,
+      "frame_plate_2": 0,
+      "frame_plate_3": 0,
+      "motor_casing": 0,
+      "mount_plate": 1,
+      "worm": 0,
+      "worm_carrier": 0
+    },
+    "exterior_method": "tri-public-exterior-v1",
+    "exterior": "simplified public exterior: link outlines, convex flexure straps, cylinder worm, gear disc; physics identical to the detailed model"
+  },
+  "license": "FastGripper Simulation and Accessory License \u2014 version 1.1",
+  "limitations": [
+    "Provisional simulation: CAD-derived kinematics and stops; estimated print-aware masses; PRBM flexure springs from nominal TPU 95A; borrowed friction and drive losses. Not a calibrated force or payload prediction.",
+    "Simulation and accessory license; not open-source hardware or permission to reproduce the core mechanism."
+  ],
+  "provisional_parameters": [
+    {
+      "parameter": "print",
+      "status": "user",
+      "basis": "Print-aware mass estimate from nominal densities and infill; not weighed hardware"
+    },
+    {
+      "parameter": "flexure",
+      "status": "nominal-datasheet",
+      "basis": "Nominal TPU 95A modulus with a circular-notch flexure model"
+    },
+    {
+      "parameter": "density_kg_m3",
+      "status": "nominal-datasheet",
+      "basis": "PETG 1270, TPU 1210 kg/m^3 nominal"
+    },
+    {
+      "parameter": "motor_envelope_mass_kg",
+      "status": "borrowed",
+      "basis": "motor envelope mass from the v1.1 FastGripper config"
+    },
+    {
+      "parameter": "motor_armature_kg_m2",
+      "status": "borrowed",
+      "basis": "v1.1 FastGripper config"
+    },
+    {
+      "parameter": "worm_frictionloss_nm",
+      "status": "borrowed",
+      "basis": "v1.1 FastGripper config; not a calibrated self-locking law"
+    },
+    {
+      "parameter": "worm_damping_nm_s_rad",
+      "status": "borrowed",
+      "basis": "v1.1 FastGripper config"
+    },
+    {
+      "parameter": "hinge_damping_nm_s_rad",
+      "status": "borrowed",
+      "basis": "v1.1 FastGripper config"
+    },
+    {
+      "parameter": "backlash_full_width_wheel_deg",
+      "status": "borrowed",
+      "basis": "v1.1 FastGripper config"
+    },
+    {
+      "parameter": "motor_torque_cap_nm",
+      "status": "borrowed",
+      "basis": "same motor and firmware as the v1.1 FastGripper"
+    },
+    {
+      "parameter": "pair_friction",
+      "status": "borrowed",
+      "basis": "PETG-object friction 0.35 from the v1.1 FastGripper config"
+    },
+    {
+      "parameter": "open_wheel_deg",
+      "status": "derived",
+      "basis": "software open chosen so open-to-contact fits GraspDemo CLOSE at 4 rad/s"
+    }
+  ],
+  "source_meshes_copied": false,
+  "files": {
+    "LICENSE": "fee7c068114c36155eb38b5b04078e779d8b1dc5e94fb894e779fea68d94b1d1",
+    "README.md": "6c5083e928c80d17f55bd781554b3e3d8f68f2e7ed2d731e61c99935b6a60244",
+    "meshes/adapter_flange.obj": "e527e1b1f9d0e113be0add340521680a6792cdf5e97a8476563c4c0cc2168535",
+    "meshes/adapter_motor.obj": "5ffe72ee49ba48e9b00973bad1a054fdf49670685762989d728e918f5913098b",
+    "meshes/crank_gear_0.obj": "e9e19d2ecc77d55c04682b332bb4b37c219039402384c26de7c535525464ff7a",
+    "meshes/crank_gear_1.obj": "d738dfa2a09b91a1aeb6bdc13f9c8beecdef769cd7600a2d163018ed6ee2cf89",
+    "meshes/crank_gear_2.obj": "7de3a793ea66b60c5960335cbee14be799c48c15fe7b6d6af1797691dcca6820",
+    "meshes/finger_rocker_0.obj": "338c458cd4750e3f66250870159e996a531df336bdafc5bb094ef07aed47654d",
+    "meshes/finger_rocker_1.obj": "435bfb1d4bcd99e9bb8fe62d5cc559694a50daacc4ab503520f022a903d436d7",
+    "meshes/finger_rocker_2.obj": "cfae94a4ebb712cbe59badf47538d1bc352cc3c8b6337fc40662cf933ec5c22a",
+    "meshes/finger_tip_0.obj": "22eb4189eb2cb138f37e4cdc3d77fc25f590888545b5dc9e1e3012f29fc23c61",
+    "meshes/finger_tip_1.obj": "8c24f34550c902f1696bfc6925c90274ccd6e166a01615d0e4eabdb60589297d",
+    "meshes/finger_tip_2.obj": "1d51563224e7e14af54528a464e2d9f7dbe5c09496da8e8edd0a4f535dd6d62a",
+    "meshes/flexure_crank_tip_0_a.obj": "8981c6a318261e62ea89cc4dd826271dcfaa05038e6f1451ada0f8b281bfc608",
+    "meshes/flexure_crank_tip_0_b.obj": "43db0af6641dde17178787037caed29ddb468a4cbf83a5cbe3ee33a45ff80b1f",
+    "meshes/flexure_crank_tip_1_a.obj": "e6e380ffac1cb30f8b4c509a0564e18fb1097a0c5a214a5593e749497351b3ab",
+    "meshes/flexure_crank_tip_1_b.obj": "e539c5b2bf2e46b3c1eac93a4fd211bd3a59c103946e13a810306d3390dac314",
+    "meshes/flexure_crank_tip_2_a.obj": "a7a5aaec9a084cc05a8218c2d893cc6d904f78d6bd8e6acf90577d39b27ca90d",
+    "meshes/flexure_crank_tip_2_b.obj": "c71ab23a697d59638fe3311c5950eae580d7399c5daf8c48d4bf4e779dca70b6",
+    "meshes/flexure_rocker_frame_0_a.obj": "b76b24ab267de616b123de59a0fff69e2f407782223c8c7e00be0e0784dc6d89",
+    "meshes/flexure_rocker_frame_0_b.obj": "665094d17db15bf045523473bd488973c4fc4a5b1c4e8bb220079a4fde0f66b5",
+    "meshes/flexure_rocker_frame_1_a.obj": "d2c95f577929d3f6344d62d5fc9a06a3886ad72a8519fdee0ad13309e2ac592f",
+    "meshes/flexure_rocker_frame_1_b.obj": "24e7d6e46b48bff3a13f13b33e3a93ded00ca5be3eb0d4360e5ccf741be471f3",
+    "meshes/flexure_rocker_frame_2_a.obj": "d09e61ba1cc23f33b6a9d1df1a133b21c5719671eedea60c7bd52c6bb0563a02",
+    "meshes/flexure_rocker_frame_2_b.obj": "28db8080b0cfc75c61178456e17989e8d343d0edb2b2a2d7fe47940591d91b60",
+    "meshes/flexure_tip_rocker_0_a.obj": "e3ae5929b9876726be98bed07016d5b2b7006fd0302f785e01cee0348d05c662",
+    "meshes/flexure_tip_rocker_0_b.obj": "2c7bafa6fa4b952fe2ed3a7911414f2b2ddf65e09427371c5ff14b361c0e337c",
+    "meshes/flexure_tip_rocker_1_a.obj": "282db6e694ef2e28f35d649e22fcfbc4a3f387b8a297e9d77521bdc58b48cf56",
+    "meshes/flexure_tip_rocker_1_b.obj": "01cb8da3d6e844111dabe2e93d19a2b471c7663eb3768fb801a9bd6fb700291e",
+    "meshes/flexure_tip_rocker_2_a.obj": "8fa5a687f9511858a10576b1e08fcb30e827083c26dcdd430033d50fc0323bad",
+    "meshes/flexure_tip_rocker_2_b.obj": "9b803038f981f80f1f6bd9ade481ddf8c94a0e8f8ec62b99ae0b8eb561bb091f",
+    "meshes/frame_bracket.obj": "75ca8f033a1dc2700a4089f7ada998c7b240a0b59245ae754c2c3bdd854a7f9c",
+    "meshes/frame_plate_1.obj": "44af28b79da1a4a349013a5aeae420eb858d9efa9e51111a305b9f45e51e3147",
+    "meshes/frame_plate_2.obj": "feafaced89a8016aaf382c318d802facf4d447cd47395406f7cf51eab2e65c58",
+    "meshes/frame_plate_3.obj": "952f4314c748c712486041bca84ef285d87d8043ea25b0879f1febbf51595fbf",
+    "meshes/motor_casing.obj": "26e7004a9f087a486ffb911e128ec13e4f09c9ee746dad6fd9c7350839ec42a8",
+    "meshes/mount_plate.obj": "219b38b6d7523f6c589d1d3779c69c075c903864ca02d2ec753bdc0e2145f361",
+    "meshes/worm.obj": "89596d7bf6ee516c92725b5c22253e54526c8d681905280ae28deb44752b2313",
+    "meshes/worm_carrier.obj": "2ea6e499c9c396fdbe55a48cef615ccb5b4e520ab70aa928515861309f2de83d",
+    "model.xml": "9aebdb30903d269c753685973a033938309b19b5c4b30f2597a0359675a01aeb",
+    "scene.xml": "7137a6e686ae070c0e5d9223b3dc57102eb63fee79a7c19203d548442d04a25d"
+  }
+}

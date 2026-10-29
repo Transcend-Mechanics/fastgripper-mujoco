@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.5.0 — Tri-Gripper (unreleased)
+
+- Adds the Tri-Gripper as separately selectable hardware `tri-v1.1` (asset 0.1.0):
+  a 3-finger compliant gripper with one worm-driven motor, parallelogram
+  fingers and pseudo-rigid-body TPU flexure springs. Meshes are a simplified
+  exterior; physical parameters are provisional.
+- Adds `fastgripper_sim.fingers.NFingerController`, whose `snapshot()` reports
+  per-finger forces for models that declare their fingers. The released
+  two-finger controller and its values are unchanged.
+- Adds `fastgripper_sim.tri_arm_demo`: the Tri-Gripper on a UR5e or UR3e,
+  grasping, lifting and releasing a free cylinder.
+- `models.model_path`, `model_info` and `load_model` default `tip` to the
+  selected tip of the chosen hardware (`default_tip`); v1.0 and v1.1 behaviour
+  is unchanged.
+- Extends the Simulation and Accessory License to version 1.1, adding the
+  Tri-Gripper assets. Permissions and restrictions are otherwise unchanged.
+
 ## 0.4.0 — restored mechanism and housing preview (unreleased)
 
 - Rebuilds v1.1 linkage and fingertip silhouettes as closed, full-depth solids,

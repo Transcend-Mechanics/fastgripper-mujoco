@@ -56,6 +56,6 @@ def verify_assets(model: str = "fastgripper") -> dict:
 
 
 if __name__ == "__main__":
-    for name in ("fastgripper", "ur5e", "ur3e"):
+    for name in ("fastgripper", "ur5e", "ur3e", "tri_gripper_v1_1"):
         manifest = verify_assets(name)
         print(f"{name}: verified {len(manifest['files'])} payload files")

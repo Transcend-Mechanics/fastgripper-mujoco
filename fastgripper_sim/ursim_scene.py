@@ -15,6 +15,7 @@ import numpy as np
 
 from .arm_demo import ARM_ACTUATORS, ARM_JOINTS, ARM_SETTINGS, ArmTrajectory, make_arm_model
 from .controller import ControllerConfig, GripperController
+from .fingers import require_two_fingers
 from .rtde import RTDEReference
 
 
@@ -55,6 +56,7 @@ class URSimScene:
         self.arm = arm
         self.object_xy = (ARM_SETTINGS[arm]["object_x"], 0.)
         self.model = make_arm_model(arm=arm, object_xy=self.object_xy)
+        require_two_fingers(self.model, "URSimScene")
         align_ur_controller_frames(self.model, arm)
         self.data = mujoco.MjData(self.model)
         self.controller = GripperController(self.model, self.data, ControllerConfig.from_model(self.model))

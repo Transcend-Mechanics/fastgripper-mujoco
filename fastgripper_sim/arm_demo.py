@@ -20,6 +20,7 @@ import numpy as np
 
 from .assets import asset_path
 from .controller import ControllerConfig, GripperController
+from .fingers import require_two_fingers
 from .fixture import contact_sides, ensure_valid_state, physics_batch
 
 
@@ -139,7 +140,8 @@ def make_arm_model(*, arm: str = "ur5e", object_xy: tuple[float, float] | None =
 class ArmTrajectory:
     """Solve flange waypoints using separate scratch state; actuate live state."""
 
-    def __init__(self, model: mujoco.MjModel, object_xy: tuple[float, float], *, arm: str = "ur5e"):
+    def __init__(self, model: mujoco.MjModel, object_xy: tuple[float, float], *, arm: str = "ur5e",
+                 grasp_flange_z: float | None = None):
         self.model = model
         self.qpos = np.array([model.joint(name).qposadr[0] for name in ARM_JOINTS])
         self.dof = np.array([model.joint(name).dofadr[0] for name in ARM_JOINTS])
@@ -148,7 +150,8 @@ class ArmTrajectory:
         self.scratch = mujoco.MjData(model)
         self.scratch.qpos[self.qpos] = HOME
         self.object_xy = object_xy
-        self.grasp_flange_z = ARM_SETTINGS[arm]["table_top"] + .15 + MOUNT_POSITION[2]
+        self.grasp_flange_z = (ARM_SETTINGS[arm]["table_top"] + .15 + MOUNT_POSITION[2]
+                               if grasp_flange_z is None else float(grasp_flange_z))
         self.arm = arm
         self.times = np.linspace(0., 1., 51)
         self.path = []
@@ -215,6 +218,7 @@ class ArmDemo:
         self.object_xy = (ARM_SETTINGS[arm]["object_x"] + (rng.uniform(-.015, .015) if randomize else 0.),
                           rng.uniform(-.02, .02) if randomize else 0.)
         self.model = make_arm_model(arm=arm, object_xy=self.object_xy)
+        require_two_fingers(self.model, "ArmDemo")
         self.data = mujoco.MjData(self.model)
         self.controller = GripperController(self.model, self.data, ControllerConfig.from_model(self.model))
         self.trajectory = ArmTrajectory(self.model, self.object_xy, arm=arm)

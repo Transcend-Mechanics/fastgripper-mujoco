@@ -22,9 +22,9 @@ def main() -> None:
     import mujoco.viewer
 
     from .fixture import (GraspDemo, configure_camera, ensure_valid_state,
-                            lift_distance, percent, physics_batch, positive_seconds, reset_scene,
-                            status_lines)
-    from .controller import ControllerConfig, GripperController
+                            lift_distance, percent, physics_batch, positive_seconds, reset_scene)
+    from .controller import ControllerConfig
+    from .fingers import NFingerController, status_lines
 
     parser = argparse.ArgumentParser(description=__doc__,
                                      formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -49,7 +49,7 @@ def main() -> None:
     model = mujoco.MjModel.from_xml_path(str(model_path))
     batch_steps, control_timestep = physics_batch(model)
     data = mujoco.MjData(model)
-    controller = GripperController(model, data, ControllerConfig.from_model(model))
+    controller = NFingerController(model, data, ControllerConfig.from_model(model))
     reset_scene(model, data, controller, args.speed, args.force)
     demo = GraspDemo(model, data, controller, speed_pct=args.speed,
                      force_pct=args.force, lift_height=args.lift_height)

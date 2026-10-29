@@ -20,6 +20,33 @@ fingertips. Software, assets and hardware have separate versions; see
 The bundled trained policy remains v1.0-only. TPU Fin Ray geometry and compliant
 tip physics are not included in this package.
 
+## Tri-Gripper
+
+![Tri-Gripper on a UR5e grasping, lifting and releasing a free cylinder in MuJoCo](docs/media/tri-gripper-ur5e.gif)
+
+*Tri-Gripper v1.1 on a UR5e · real contact simulation · the arm moves only through its joint servos, the gripper only through its motor*
+
+The **Tri-Gripper** is a separate 3-finger compliant gripper. One motor drives a
+19:1 worm and three geared cranks. Each finger is a parallelogram linkage, so
+its pad translates without tilting. The TPU flexure hinges are modelled as pins
+with pseudo-rigid-body torsion springs. Select it with `hardware="tri-v1.1"`:
+
+```python
+from fastgripper_sim.models import load_model
+model = load_model(hardware="tri-v1.1", scene=True)   # gripper above a 40 mm test cylinder
+```
+
+```sh
+uv run --locked python -m fastgripper_sim.variant_demo --hardware tri-v1.1 --render
+uv run --locked python -m fastgripper_sim.tri_arm_demo --arm ur5e --render --output outputs/tri-ur5e
+```
+
+Use `fastgripper_sim.fingers.NFingerController` (the demos already do) to get
+per-finger contact forces from `snapshot()`. The Tri-Gripper meshes are a
+simplified exterior, and masses, flexure stiffness, friction and drive losses
+are provisional estimates. The learning environment, two-finger arm demos and
+URSim examples remain FastGripper-only.
+
 ## Start in five minutes
 
 Install Python 3.12 and [uv](https://docs.astral.sh/uv/), then run these commands
@@ -62,7 +89,7 @@ or use `--render` to save a GIF and PNG. See the
 | Goal | Guide |
 | --- | --- |
 | Understand what the package simulates | [Runtime and limits](docs/runtime.md) |
-| Select v1.0/v1.1 and a bundled tip | [Hardware and fingertip selection](docs/models.md) |
+| Select v1.0/v1.1/Tri-Gripper and a bundled tip | [Hardware and fingertip selection](docs/models.md) |
 | Control the gripper or add it to your scene | [Python and scene integration](docs/integration.md) |
 | Run a policy or train a new one | [Learning example](learning.md) |
 | Use a UR5e or UR3e in MuJoCo | [Mounted arm examples](arm.md) |

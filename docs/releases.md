@@ -4,10 +4,11 @@ Software, simulation assets and physical hardware have separate versions.
 
 | Version | Identifies |
 | --- | --- |
-| Python package `0.4.0` | Upgrades v1.1 visual fidelity with solid exterior linkage profiles |
+| Python package `0.5.0` | Adds the separately selectable Tri-Gripper (hardware `tri-v1.1`) and its UR5e/UR3e arm demo |
 | v1.0 asset `0.1.1` | License/provenance metadata update; the baseline physical model is unchanged |
 | v1.1 asset `0.3.0` | Restored worm, wheels and housing; solid linkage profiles; unchanged transmission physics |
-| Hardware `v1.0` / `v1.1` | The physical gripper revision represented by the selected model |
+| Tri-Gripper asset `0.1.0` | First Tri-Gripper model: simplified exterior, PRBM flexure springs, provisional physics |
+| Hardware `v1.0` / `v1.1` / `tri-v1.1` | The physical gripper revision represented by the selected model |
 
 The default remains the tested **hardware v1.0** runtime. Select **v1.1**
 explicitly using the [model selection API](models.md). The existing trained

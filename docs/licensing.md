@@ -2,13 +2,13 @@
 
 Transcend Mechanics, Inc. licenses this distribution under the scopes below.
 The applicable terms are [LICENSE](../LICENSE), [LICENSE-CODE](../LICENSE-CODE)
-and the FastGripper Simulation and Accessory License, version 1.0, in
+and the FastGripper Simulation and Accessory License, version 1.1, in
 [LICENSE-ASSETS](../LICENSE-ASSETS).
 
 | Material | Permission |
 | --- | --- |
 | First-party Python code, software docs, tests and examples | MIT: commercial use, modification and redistribution with the notice retained |
-| FastGripper simulation models | Commercial simulation, integration, training, modification and redistribution under the separate asset terms |
+| FastGripper and Tri-Gripper simulation models | Commercial simulation, integration, training, modification and redistribution under the separate asset terms |
 | Your compatible fingertips, pads, mounts and adapters | Design, manufacture, use and sell your own accessories using expressly published interfaces |
 | Your policy weights, measurements and rendered results | No ownership claim or requirement to open-source them merely for using the simulator |
 | The gripper's core mechanical design and unpublished source | Remains proprietary; the model license does not authorize manufacturing a copy |
