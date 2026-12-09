@@ -20,6 +20,20 @@ fingertips. Software, assets and hardware have separate versions; see
 The bundled trained policy remains v1.0-only. TPU Fin Ray geometry and compliant
 tip physics are not included in this package.
 
+## Chomper T-155 Rev 7
+
+![A simulated UR5e closing the Chomper around a cube, lifting it, moving it sideways and releasing it onto the target](docs/media/chomper-t155-r7-pick-place.gif)
+
+The Chomper is a parallel gripper with 155.5 mm of modeled jaw travel. The
+public model includes the solid housing, wrist flange, external linkage arms,
+fingers and pads. In the animation, the UR5e carries a free 50 g cube using
+contact between the pads and the cube. The simulated tool mass is 1.35 kg.
+
+Open the standalone XML in MuJoCo and move `opening` between 0 (closed) and
+1 (open). Read `gap_m` for the actual distance between the pads in metres.
+
+[Download the MuJoCo XML](https://raw.githubusercontent.com/Transcend-Mechanics/fastgripper-mujoco/main/models/chomper-t155-r7/chomper-t155-r7-public.xml) · [Download the URDF and meshes](https://raw.githubusercontent.com/Transcend-Mechanics/fastgripper-mujoco/main/models/chomper-t155-r7/chomper-t155-r7-public.zip) · [Mounting and control guide](models/chomper-t155-r7/README.md)
+
 ## Tri-Gripper
 
 ![Tri-Gripper on a UR5e grasping, lifting and releasing a free cylinder in MuJoCo](docs/media/tri-gripper-ur5e.gif)
